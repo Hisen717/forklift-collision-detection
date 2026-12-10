@@ -1,0 +1,21 @@
+{
+  "raw_image_dir": "./raw_images",
+  "output_dir": "./auto_labeling_output",
+  "temp_label_dir": "./auto_labeling_output/temp_labels",
+  "collision_json_dir": "./auto_labeling_output/collision_jsons",
+  "dataset_dir": "./datasets",
+
+  "yolo_model": "yolov8x.pt",
+  "use_ensemble": false,
+  "ensemble_models": ["yolov8x.pt", "yolov8l.pt"],
+
+  "conf_threshold": 0.7,
+  "iou_threshold": 0.5,
+  "collision_distance": 50,
+
+  "image_size": 640,
+  "train_ratio": 0.7,
+  "val_ratio": 0.2,
+  "test_ratio": 0.1,
+  "class_names": ["person", "vehicle"]
+}

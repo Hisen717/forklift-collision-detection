@@ -1,0 +1,38 @@
+# Edge Deployment Requirements
+# 针对NVIDIA Jetson平台的Python依赖
+
+# 核心依赖
+numpy>=1.21.0
+opencv-python>=4.5.0
+Pillow>=9.0.0
+PyYAML>=6.0
+python-dotenv>=0.19.0
+
+# MQTT通信
+paho-mqtt>=1.6.0
+
+# HTTP客户端
+requests>=2.27.0
+aiohttp>=3.8.0
+
+# TensorRT (通常预装在Jetson上)
+# tensorrt>=8.0.0  # 由L4T镜像提供
+
+# PyCUDA (用于TensorRT)
+pycuda>=2021.1
+
+# YOLOv8
+ultralytics>=8.0.0
+
+# 视频处理
+# opencv-python已包含基本功能
+
+# 数据序列化
+msgpack>=1.0.0
+protobuf>=3.19.0
+
+# 日志和监控
+psutil>=5.9.0
+
+# 工具库
+tqdm>=4.62.0

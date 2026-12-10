@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  edge-inference:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    runtime: nvidia
+    privileged: true
+    container_name: forklift-edge-inference
+    volumes:
+      - ./models:/app/models:ro
+      - ./cache:/app/cache
+      - ./logs:/app/logs
+      - ./config:/app/config:ro
+    environment:
+      - DEVICE_ID=${DEVICE_ID:-edge-001}
+      - CLOUD_API_URL=${CLOUD_API_URL}
+      - CLOUD_API_KEY=${CLOUD_API_KEY}
+      - MQTT_BROKER=${MQTT_BROKER}
+      - MQTT_PASSWORD=${MQTT_PASSWORD}
+      - PYTHONUNBUFFERED=1
+      - CUDA_VISIBLE_DEVICES=0
+    restart: unless-stopped
+    network_mode: host
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  redis:
+    image: redis:7-alpine
+    container_name: forklift-redis
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: forklift-mosquitto
+    volumes:
+      - ./mosquitto/config:/mosquitto/config:ro
+      - mosquitto-data:/mosquitto/data
+     squitto-logs:/mosquitto/log
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+      - "8883:8883"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+volumes:
+  redis-data:
+  mosquitto-data:
+  mosquitto-logs:

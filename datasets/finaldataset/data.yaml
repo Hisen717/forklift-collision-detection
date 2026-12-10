@@ -1,0 +1,6 @@
+train: images
+val: images
+test: images
+
+nc: 12
+names: ['car', 'cardboard box', 'forklift', 'freight container', 'helmet', 'person', 'road sign', 'safety vest', 'traffic cone', 'truck', 'van', 'wood pallet']

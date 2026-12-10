@@ -1,0 +1,71 @@
+# 叉车碰撞检测系统配置文件
+
+# 模型路径配置
+models:
+  yolo:
+    weights: "datasets/train2/weights/best.pt"
+    conf_threshold: 0.25
+    iou_threshold: 0.7
+    img_size: 640
+    device: "cuda"  # cuda or cpu
+
+  temporal:
+    checkpoint: "analysis/temporal/checkpoints/best_model.pt"
+    device: "cuda"
+
+  classifier:
+    checkpoint: "analysis/classifier/checkpoints/best_model.pt"
+    device: "cuda"
+
+# 数据路径配置
+data:
+  video_dir: "cloud_gpu_training_package/data/videos/collision"
+  output_dir: "outputs"
+  cache_dir: "cache"
+
+# 检测配置
+detection:
+  classes: ["forklift", "person", "cargo", "shelf"]
+  track_history: 30
+  min_detection_confidence: 0.25
+
+# 时序分析配置
+temporal:
+  sequence_length: 16
+  stride: 4
+  fps: 30
+
+# 分类器配置
+classifier:
+  top_k: 3
+  confidence_threshold: 0.5
+  use_ensemble: true
+
+# 根因分析配置
+root_cause:
+  use_rule_engine: true
+  use_decision_tree: true
+  confidence_threshold: 0.6
+
+# 风险评估配置
+risk_assessment:
+  severity_weights:
+    collision: 1.0
+    near_miss: 0.7
+    unsafe_behavior: 0.5
+  risk_levels: ["低", "中", "高", "极高"]
+
+# 报告生成配置
+report:
+  format: "pdf"  # pdf, html, json
+  include_visualizations: true
+  include_frame_snapshots: true
+  language: "zh"
+
+# 系统配置
+system:
+  num_workers: 4
+  batch_size: 8
+  use_cache: true
+  verbose: true
+  log_level: "INFO"

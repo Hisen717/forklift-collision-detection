@@ -1,0 +1,33 @@
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.log
+
+# Model weights
+models/weights/*.pt
+models/weights/*.onnx
+models/weights/*.engine
+
+# Data
+data/
+videos/
+frames/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+venv/
+env/

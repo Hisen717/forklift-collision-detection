@@ -1,0 +1,30 @@
+# Testing dependencies
+pytest==7.4.4
+pytest-cov==4.1.0
+pytest-asyncio==0.23.3
+pytest-mock==3.12.0
+psutil==5.9.8
+
+# Integration testing
+requests==2.31.0
+httpx==0.26.0
+
+# E2E testing
+selenium==4.15.2
+playwright==1.40.0
+
+# Load testing
+locust==2.19.1
+
+# Mocking and fixtures
+faker==20.1.0
+factory-boy==3.3.0
+
+# Code quality
+pylint==3.0.3
+black==23.12.1
+flake8==6.1.0
+mypy==1.7.1
+
+# Coverage reporting
+coverage[toml]==7.3.3

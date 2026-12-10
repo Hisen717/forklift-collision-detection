@@ -1,0 +1,148 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+venv/
+env/
+ENV/
+
+# AI Models
+*.pt
+*.pth
+*.onnx
+*.weights
+ai/models/*.pt
+ai/models/*.onnx
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+build/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.env
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Docker
+docker-compose.override.yml
+
+# Videos and Media
+uploads/
+videos/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Kubernetes secrets
+k8s/secrets/
+
+# Local assistant and machine settings
+.claude/
+
+# Large datasets and generated outputs
+datasets/**
+!datasets/**/
+!datasets/**/*.py
+!datasets/**/*.md
+!datasets/**/*.json
+!datasets/**/*.yaml
+!datasets/**/*.yml
+!datasets/**/*.csv
+!datasets/*.txt
+datasets/pretrain/dota/
+outputs/
+/models/
+cloud_training_package/
+cloud_gpu_training_package/
+forklift-training/cloud_training/data/
+forklift-training/cloud_training/experiments/
+
+# Historical submission snapshots and reference papers
+smpt_submission_backup*/
+乱七八糟的一些论文文件/
+
+# Additional model and archive formats
+*.ckpt
+*.safetensors
+*.h5
+*.pkl
+*.npz
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.7z
+*.rar
+*.zip
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.toc

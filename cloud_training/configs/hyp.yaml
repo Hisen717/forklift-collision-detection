@@ -1,0 +1,64 @@
+# YOLOv8 超参数配置
+# 针对智川云RTX3090优化，平衡精度和成本
+
+# 优化器配置
+lr0: 0.001  # 初始学习率
+lrf: 0.01  # 最终学习率 (lr0 * lrf)
+momentum: 0.937  # SGD动量/Adam beta1
+weight_decay: 0.0005  # 权重衰减
+warmup_epochs: 3.0  # 预热轮数
+warmup_momentum: 0.8  # 预热动量
+warmup_bias_lr: 0.1  # 预热偏置学习率
+
+# 损失函数权重
+box: 7.5  # 边界框损失权重
+cls: 0.5  # 分类损失权重
+dfl: 1.5  # DFL损失权重
+
+# 数据增强
+hsv_h: 0.015  # 色调增强
+hsv_s: 0.7  # 饱和度增强
+hsv_v: 0.4  # 明度增强
+degrees: 0.0  # 旋转角度（工业场景不建议旋转）
+translate: 0.1  # 平移
+scale: 0.5  # 缩放
+shear: 0.0  # 剪切（工业场景不建议）
+perspective: 0.0  # 透视变换
+flipud: 0.0  # 上下翻转（叉车场景不适用）
+fliplr: 0.5  # 左右翻转
+mosaic: 1.0  # Mosaic增强
+mixup: 0.0  # Mixup增强（不建议用于检测）
+copy_paste: 0.0  # Copy-paste增强
+
+# 高级增强
+auto_augment: randaugment  # 自动增强策略
+erasing: 0.4  # 随机擦除概率
+crop_fraction: 1.0  # 裁剪比例
+
+# 训练配置
+close_mosaic: 10  # 最后N轮关闭mosaic
+label_smoothing: 0.0  # 标签平滑
+nbs: 64  # 名义批次大小
+overlap_mask: True  # 掩码重叠
+mask_ratio: 4  # 掩码下采样比例
+dropout: 0.0  # Dropout率
+
+# 验证配置
+iou: 0.7  # NMS IoU阈值
+conf: 0.25  # 置信度阈值（推理时）
+max_det: 300  # 最大检测数量
+
+# 性能优化
+amp: True  # 混合精度训练（FP16）
+deterministic: True  # 确定性训练
+single_cls: False  # 单类训练
+rect: False  # 矩形训练
+cos_lr: True  # 余弦学习率调度
+multi_scale: False  # 多尺度训练（节省显存）
+
+# 早停配置
+patience: 50  # 早停耐心值（轮数）
+
+# 保存配置
+save_period: -1  # 每N轮保存checkpoint（-1为仅保存最后）
+plots: True  # 保存训练图表

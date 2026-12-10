@@ -1,0 +1,28 @@
+# 智川云训练环境依赖
+# PyTorch 2.0 + CUDA 11.8
+
+# 核心框架
+ultralytics==8.0.196
+torch==2.0.1
+torchvision==0.15.2
+
+# 监控和可视化
+tensorboard==2.14.0
+matplotlib==3.7.2
+seaborn==0.12.2
+
+# 数据处理
+pandas==2.0.3
+numpy==1.24.3
+opencv-python==4.8.0.76
+pillow==10.0.0
+
+# 工具
+pyyaml==6.0.1
+tqdm==4.66.1
+psutil==5.9.5
+nvidia-ml-py3==7.352.0  # GPU监控
+
+# Jupyter（可选）
+jupyter==1.0.0
+jupyterlab==4.0.5

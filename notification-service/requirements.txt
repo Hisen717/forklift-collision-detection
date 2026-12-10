@@ -1,0 +1,29 @@
+# 通知服务依赖
+fastapi==0.104.1
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# 短信服务
+aliyun-python-sdk-core==2.14.0
+aliyun-python-sdk-dysmsapi==3.0.0
+tencentcloud-sdk-python==3.0.1046
+
+# 邮件服务
+aiosmtplib==3.0.1
+email-validator==2.1.0
+
+# 企业微信/钉钉
+requests==2.31.0
+httpx==0.25.2
+
+# Redis (用于去重和限流)
+redis==5.0.1
+aioredis==2.0.1
+
+# 数据库
+sqlalchemy==2.0.23
+asyncpg==0.29.0
+
+# 工具库
+python-dotenv==1.0.0
+jinja2==3.1.2

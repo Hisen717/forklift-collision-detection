@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 3
+names: ['Box', 'Car', 'Human']
+
+roboflow:
+  workspace: 670510337
+  project: warehouse-h6dnv
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/670510337/warehouse-h6dnv/dataset/2

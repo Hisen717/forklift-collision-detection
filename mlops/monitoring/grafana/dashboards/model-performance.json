@@ -1,0 +1,74 @@
+{
+  "dashboard": {
+    "title": "模型性能监控",
+    "tags": ["mlops", "model-performance"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "推理吞吐量",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(model_inference_total[5m])",
+            "legendFormat": "{{model_name}} v{{model_version}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+      },
+      {
+        "id": 2,
+        "title": "推理延迟 (P95)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(model_inference_duration_seconds_bucket[5m]))",
+            "legendFormat": "{{model_name}} v{{model_version}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+      },
+      {
+        "id": 3,
+        "title": "平均置信度",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "model_avg_confidence",
+            "legendFormat": "{{model_name}} v{{model_version}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8}
+      },
+      {
+        "id": 4,
+        "title": "数据漂移分数",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "model_data_drift_score",
+            "legendFormat": "{{model_name}} v{{model_version}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8}
+      },
+      {
+        "id": 5,
+        "title": "检测数量分布",
+        "type": "heatmap",
+        "targets": [
+          {
+            "expr": "rate(model_detections_count_bucket[5m])",
+            "legendFormat": "{{le}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 24, "x": 0, "y": 16}
+      }
+    ],
+    "refresh": "10s",
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    }
+  }
+}

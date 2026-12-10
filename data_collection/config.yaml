@@ -1,0 +1,74 @@
+# 数据收集配置文件
+
+# 预算模式配置
+budget_mode:
+  coco:
+    max_images: 1500
+    categories: [1, 2, 3, 4, 6, 8]  # person, bicycle, car, motorcycle, bus, truck
+
+  open_images:
+    max_images: 1000
+    workers: 8
+    categories:
+      - /m/01g317  # Person
+      - /m/0k4j     # Car
+      - /m/07r04    # Truck
+      - /m/01prls   # Forklift
+      - /m/0h8lkj8  # Warehouse
+
+  youtube:
+    max_videos_per_query: 5
+    quality: 720p
+    queries:
+      - forklift warehouse operation
+      - forklift safety training
+      - warehouse forklift accident
+
+  bilibili:
+    max_videos_per_query: 5
+    queries:
+      - 叉车作业
+      - 叉车安全
+      - 仓库管理
+
+  video_frames:
+    fps: 1.0
+    quality: 95
+
+  augmentation:
+    aug_per_image: 2
+    use_light: true
+
+# 完整模式配置
+full_mode:
+  coco:
+    max_images: 3000
+
+  open_images:
+    max_images: 2000
+    workers: 16
+
+  youtube:
+    max_videos_per_query: 15
+
+  bilibili:
+    max_videos_per_query: 15
+
+  video_frames:
+    fps: 2.0
+
+  augmentation:
+    aug_per_image: 3
+    use_light: false
+
+# 数据集划分
+dataset_split:
+  train_ratio: 0.8
+  val_ratio: 0.2
+
+# 质量控制
+quality_control:
+  min_resolution: [640, 480]
+  max_file_size_mb: 10
+  remove_duplicates: true
+  hash_threshold: 0.95

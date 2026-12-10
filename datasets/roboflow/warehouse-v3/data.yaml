@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['Boxes']
+
+roboflow:
+  workspace: computer-vision-2gfz5
+  project: warehouse-7u7u4
+  version: 3
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/computer-vision-2gfz5/warehouse-7u7u4/dataset/3

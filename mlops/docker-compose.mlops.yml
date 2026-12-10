@@ -1,0 +1,169 @@
+version: '3.8'
+
+services:
+  # Label Studio - 数据标注平台
+  label-studio:
+    image: heartexlabs/label-studio:latest
+    container_name: forklift-label-studio
+    ports:
+      - "8080:8080"
+    environment:
+      - LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED=true
+      - LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT=/label-studio/data
+      - LABEL_STUDIO_DISABLE_SIGNUP_WITHOUT_LINK=true
+    volumes:
+      - label-studio-data:/label-studio/data
+      - ./labeling/config:/label-studio/config
+      - ./datasets:/datasets:ro
+    networks:
+      - mlops-network
+    restart: unless-stopped
+
+  # MLflow - 模型版本管理和实验跟踪
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    container_name: forklift-mlflow
+    ports:
+      - "5000:5000"
+    environment:
+      - MLFLOW_BACKEND_STORE_URI=postgresql://mlflow:mlflow@postgres:5432/mlflow
+      - MLFLOW_DEFAULT_ARTIFACT_ROOT=/mlflow/artifacts
+    volumes:
+      - mlflow-artifacts:/mlflow/artifacts
+    command: >
+      mlflow server
+      --backend-store-uri postgresql://mlflow:mlflow@postgres:5432/mlflow
+      --default-artifact-root /mlflow/artifacts
+      --host 0.0.0.0
+      --port 5000
+    depends_on:
+      - postgres
+    networks:
+      - mlops-network
+    restart: unless-stopped
+
+  # PostgreSQL - MLflow后端存储
+  postgres:
+    image: postgres:15-alpine
+    container_name: forklift-mlflow-db
+    environment:
+      - POSTGRES_USER=mlflow
+      - POSTGRES_PASSWORD=mlflow
+      - POSTGRES_DB=mlflow
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - mlops-network
+    restart: unless-stopped
+
+  # MinIO - 对象存储（用于模型和数据集）
+  minio:
+    image: minio/minio:latest
+    container_name: forklift-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    volumes:
+      - minio-data:/data
+    command: server /data --console-address ":9001"
+    networks:
+      - mlops-network
+    restart: unless-stopped
+
+  # Prometheus - 指标收集
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: forklift-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    networks:
+      - mlops-network
+    restart: unless-stopped
+
+  # Grafana - 可视化监控
+  grafana:
+    image: grafana/grafana:latest
+    container_name: forklift-grafana
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_INSTALL_PLUGINS=grafana-piechart-panel
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
+    depends_on:
+      - prometheus
+    networks:
+      - mlops-network
+    restart: unless-stopped
+
+  # Model Serving - 模型推理服务
+  model-server:
+    build:
+      context: ./training
+      dockerfile: Dockerfile.serving
+    container_name: forklift-model-server
+    ports:
+      - "8001:8001"
+    environment:
+      - MODEL_PATH=/models/production
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - PROMETHEUS_MULTIPROC_DIR=/tmp/prometheus
+    volumes:
+      - mlflow-artifacts:/models:ro
+    depends_on:
+      - mlflow
+    networks:
+      - mlops-network
+    restart: unless-stopped
+
+  # Training Worker - 训练任务执行器
+  training-worker:
+    build:
+      context: ./training
+      dockerfile: Dockerfile.training
+    container_name: forklift-training-worker
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - S3_ENDPOINT_URL=http://minio:9000
+      - AWS_ACCESS_KEY_ID=minioadmin
+      - AWS_SECRET_ACCESS_KEY=minioadmin
+    volumes:
+      - ./datasets:/datasets
+      - ./training:/workspace/training
+    depends_on:
+      - mlflow
+      - minio
+    networks:
+      - mlops-network
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  label-studio-data:
+  mlflow-artifacts:
+  postgres-data:
+  minio-data:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  mlops-network:
+    driver: bridge

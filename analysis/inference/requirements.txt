@@ -1,0 +1,25 @@
+"""
+Requirements for Inference Module
+"""
+
+# Core dependencies
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.0.0
+
+# ONNX Runtime
+onnxruntime-gpu>=1.16.0  # Use onnxruntime for CPU-only
+onnx>=1.14.0
+onnxsim>=0.4.0
+
+# FastAPI
+fastapi>=0.104.0
+uvicorn>=0.24.0
+python-multipart>=0.0.6
+
+# Performance
+numpy>=1.24.0
+opencv-python>=4.8.0
+
+# Monitoring
+psutil>=5.9.0

@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['forklift']
+
+roboflow:
+  workspace: jenifer-oabtg
+  project: forklift-srgyb
+  version: 6
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/jenifer-oabtg/forklift-srgyb/dataset/6

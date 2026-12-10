@@ -1,0 +1,44 @@
+# PyTorch - 根据CUDA版本安装
+# 安装命令：pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+
+# 深度学习框架
+ultralytics>=8.0.0
+onnx>=1.14.0
+onnxruntime-gpu>=1.15.0
+
+# 计算机视觉
+opencv-python>=4.8.0
+albumentations>=1.3.0
+Pillow>=10.0.0
+
+# 数据处理
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+
+# 可视化
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.14.0
+
+# 进度条和工具
+tqdm>=4.65.0
+pyyaml>=6.0
+einops>=0.6.0
+
+# Web服务
+fastapi>=0.100.0
+uvicorn>=0.23.0
+pydantic>=2.0.0
+
+# 因果推理和可解释AI
+networkx>=3.1
+statsmodels>=0.14.0
+shap>=0.42.0
+
+# 报告生成
+reportlab>=4.0.0
+jinja2>=3.1.0

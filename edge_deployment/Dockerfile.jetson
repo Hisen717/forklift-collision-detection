@@ -1,0 +1,77 @@
+# Jetson边缘部署Docker镜像
+# 基于NVIDIA L4T (Linux for Tegra) 基础镜像
+
+# 使用NVIDIA L4T PyTorch镜像作为基础
+# 支持 Jetson Xavier NX, Nano, AGX Orin等设备
+FROM nvcr.io/nvidia/l4t-pytorch:r35.2.1-pth2.0-py3
+
+# 设置工作目录
+WORKDIR /opt/forklift-detection
+
+# 设置环境变量
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1
+ENV CUDA_HOME=/usr/local/cuda
+ENV PATH=${CUDA_HOME}/bin:${PATH}
+ENV LD_LIBRARY_PATH=${CUDA_HOME}/lib64:${LD_LIBRARY_PATH}
+
+# 安装系统依赖
+RUN apt-get update && apt-get install -y \
+    python3-pip \
+    python3-dev \
+    libopencv-dev \
+    libgstreamer1.0-dev \
+    libgstreamer-plugins-base1.0-dev \
+    gstreamer1.0-plugins-good \
+    gstreamer1.0-plugins-bad \
+    gstreamer1.0-plugins-ugly \
+    gstreamer1.0-libav \
+    gstreamer1.0-tools \
+    libv4l-dev \
+    v4l-utils \
+    wget \
+    git \
+    nano \
+    htop \
+    && rm -rf /var/lib/apt/lists/*
+
+# 升级pip
+RUN pip3 install --upgrade pip setuptools wheel
+
+# 安装Python依赖
+COPY edge_deployment/requirements.txt /tmp/requirements.txt
+RUN pip3 install --no-cache-dir -r /tmp/requirements.txt
+
+# 安装TensorRT Python绑定（如果未预装）
+RUN pip3 install --no-cache-dir \
+    pycuda \
+    nvidia-pyindex \
+    nvidia-tensorrt || true
+
+# 安装Ultralytics YOLOv8
+RUN pip3 install --no-cache-dir ultralytics
+
+# 复制应用代码
+COPY edge-device/ /opt/forklift-detection/
+COPY edge_deployment/ /opt/forklift-detection/edge_deployment/
+COPY vision/ /opt/forklift-detection/vision/
+
+# 创建必要的目录
+RUN mkdir -p /opt/forklift-detection/logs \
+    /opt/forklift-detection/cache/video \
+    /opt/forklift-detection/cache/metadata \
+    /opt/forklift-detection/models \
+    /opt/forklift-detection/config
+
+# 设置权限
+RUN chmod +x /opt/forklift-detection/edge_deployment/*.py
+
+# 健康检查
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+    CMD python3 -c "import tensorrt; print('TensorRT OK')" || exit 1
+
+# 暴露端口（如果需要）
+EXPOSE 8080
+
+# 启动命令
+CMD ["python3", "main.py"]

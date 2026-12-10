@@ -1,0 +1,16 @@
+{
+  "title": "叉车碰撞检测标注项目",
+  "description": "标注叉车、人员、障碍物和碰撞事件",
+  "label_config": "<View>\n  <Video name=\"video\" value=\"$video\" />\n  <VideoRectangle name=\"box\" toName=\"video\" />\n  <Labels name=\"label\" toName=\"video\">\n    <Label value=\"叉车\" background=\"#FF0000\" />\n    <Label value=\"人员\" background=\"#00FF00\" />\n    <Label value=\"障碍物\" background=\"#0000FF\" />\n    <Label value=\"货物\" background=\"#FFFF00\" />\n    <Label value=\"碰撞区域\" background=\"#FF00FF\" />\n  </Labels>\n  <Choices name=\"collision_type\" toName=\"video\" choice=\"multiple\">\n    <Choice value=\"叉车-人员碰撞\" />\n    <Choice value=\"叉车-障碍物碰撞\" />\n    <Choice value=\"叉车-货物碰撞\" />\n    <Choice value=\"叉车-叉车碰撞\" />\n    <Choice value=\"近距离接触\" />\n  </Choices>\n  <Choices name=\"severity\" toName=\"video\" choice=\"single\">\n    <Choice value=\"轻微\" />\n    <Choice value=\"中等\" />\n    <Choice value=\"严重\" />\n  </Choices>\n  <TextArea name=\"notes\" toName=\"video\" placeholder=\"备注信息\" />\n</View>",
+  "sampling": "Sequential",
+  "show_instruction": true,
+  "show_skip_button": true,
+  "enable_empty_annotation": false,
+  "show_annotation_history": true,
+  "organization": "叉车安全监控",
+  "color": "#FF6B6B",
+  "maximum_annotations": 1,
+  "is_published": true,
+  "model_version": "yolov8",
+  "instructions": "<h3>标注指南</h3>\n<ul>\n  <li>为每个视频帧中的叉车、人员和障碍物绘制边界框</li>\n  <li>选择适当的碰撞类型（如果发生碰撞）</li>评估碰撞严重程度</li>\n  <li>在备注中添加任何相关信息</li>\n</ul>\n<h4>质量标准</h4>\n<ul>\n  <li>边界框应紧密贴合目标对象</li>\n  <li>确保所有可见对象都被标注</li>\n  <li>碰撞事件必须标注碰撞区域</li>\n  <li>模糊或遮挡的对象也需要尽可能标注</li>\n</ul>"
+}

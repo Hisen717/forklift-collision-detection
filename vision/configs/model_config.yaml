@@ -1,0 +1,75 @@
+# Model Configuration for Forklift Collision Detection
+
+# Detection Model
+detection:
+  model_type: "yolov8"  # yolov8, yolov9
+  model_size: "x"  # n, s, m, l, x
+  weights_path: "models/weights/yolov8x.pt"
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  classes:
+    - forklift
+    - person
+    - vehicle
+    - cargo
+    - obstacle
+  input_size: [640, 640]
+  device: "cuda"  # cuda, cpu
+
+# Collision Detection
+collision:
+  time_window: 2.0  # seconds
+  distance_threshold: 1.5  # meters
+  velocity_threshold: 0.5  # m/s
+  acceleration_threshold: 2.0  # m/s^2
+  collision_confidence_threshold: 0.8
+
+# Collision Classification
+classification:
+  categories:
+    - blind_spot
+    - speeding
+    - pedestrian
+    - cargo_drop
+    - improper_operation
+    - equipment_failure
+  model_path: "models/weights/collision_classifier.pt"
+  input_features: 128
+
+# Video Processing
+video:
+  fps: 30
+  resolution: [1920, 1080]
+  buffer_size: 90  # frames (3 seconds at 30fps)
+  sync_tolerance: 0.033  # seconds (1 frame)
+
+# Dual Camera Sync
+camera_sync:
+  helmet_camera:
+    id: "helmet_cam"
+    priority: 1
+    fov: 120  # degrees
+  vehicle_camera:
+    id: "vehicle_cam"
+    priority: 2
+    fov: 90  # degrees
+  sync_method: "timestamp"  # timestamp, frame_number
+  max_delay: 0.1  # seconds
+
+# Preprocessing
+preprocessing:
+  normalize: true
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  augmentation:
+    enabled: false
+    brightness: 0.2
+    contrast: 0.2
+
+# Inference
+inference:
+  batch_size: 4
+  num_workers: 4
+  use_tensorrt: false
+  use_onnx: true
+  max_queue_size: 100
